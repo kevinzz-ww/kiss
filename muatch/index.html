@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animasi Ciuman Deteksi Wajah</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Memuat library deteksi wajah (ml5) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="https://unpkg.com/ml5@0.12.2/dist/ml5.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Kamera Video -->
+        <video id="videoElement" autoplay playsinline></video>
+        
+        <!-- Overlay UI (Misal: Status Loading) -->
+        <div id="status">Mengaktifkan Kamera & Memuat Model... (Izinkan akses kamera di browser Anda)</div>
+
+        <!-- Gambar Animasi -->
+        <!-- Sumber gambar akan diatur oleh JavaScript berdasarkan arah datangnya -->
+        <img id="kissImage" onerror="this.src='https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f48b.png'" alt="Kiss" style="display: none;">
+
+        <!-- Suara Ciuman -->
+        <!-- Gunakan fallback suara jika file belum ada -->
+        <audio id="kissSound" src="kiss.mp3" preload="auto">
+            <source src="https://cdn.freesound.org/previews/104/104944_1349071-lq.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Script Utama -->
+    <script src="script.js"></script>
+</body>
+</html>
